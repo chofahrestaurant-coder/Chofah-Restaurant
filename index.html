@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHOFĀH Restaurant - Mobile Order</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background: #fafafa;
+    }
+    header {
+      background: #c9a240;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+      padding: 15px;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 10px;
+      flex: 1;
+    }
+    .card-body h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .card-body p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #666;
+    }
+    .card-body button {
+      width: 100%;
+      background: #c9a240;
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    footer {
+      background: white;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      border-top: 1px solid #ddd;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer button {
+      background: #c9a240;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CHOFĀH Restaurant</h1>
+    <p>โต๊ะที่ 5 | Mobile Order</p>
+  </header>
+
+  <div class="menu">
+    <div class="card">
+      <img src="https://source.unsplash.com/400x300/?pad-thai" alt="ผัดไทย">
+      <div class="card-body">
+        <h3>ผัดไทยกุ้งสด</h3>
+        <p>Pad Thai with Shrimp</p>
+        <p><b>120 ฿</b></p>
+        <button onclick="addToCart('ผัดไทยกุ้งสด',120)">สั่งอาหาร</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://source.unsplash.com/400x300/?green-curry" alt="แกงเขียวหวาน">
+      <div class="card-body">
+        <h3>แกงเขียวหวานไก่</h3>
+        <p>Green Curry with Chicken</p>
+        <p><b>150 ฿</b></p>
+        <button onclick="addToCart('แกงเขียวหวานไก่',150)">สั่งอาหาร</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://source.unsplash.com/400x300/?tom-yum" alt="ต้มยำ">
+      <div class="card-body">
+        <h3>ต้มยำกุ้ง</h3>
+        <p>Tom Yum Goong</p>
+        <p><b>180 ฿</b></p>
+        <button onclick="addToCart('ต้มยำกุ้ง',180)">สั่งอาหาร</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span id="cart">รวม: 0 ฿</span>
+    <button onclick="checkout()">ชำระเงิน</button>
+  </footer>
+
+  <script>
+    let total = 0;
+    function addToCart(item, price) {
+      total += price;
+      document.getElementById('cart').textContent = 'รวม: ' + total + ' ฿';
+      alert(item + ' ถูกเพิ่มในตะกร้าแล้ว!');
+    }
+    function checkout() {
+      alert('ยอดรวม ' + total + ' ฿ ขอบคุณที่สั่งอาหารครับ!');
+    }
+  </script>
+</body>
+</html>
